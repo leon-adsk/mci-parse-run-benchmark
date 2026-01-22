@@ -7,6 +7,7 @@ class ExtractedCode:
     Represents the code and metadata extracted from a markdown block.
     """
     code: str
+    language: str
     metadata: Dict[str, str]
     raw_block: str
 

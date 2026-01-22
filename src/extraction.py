@@ -25,16 +25,19 @@ def extract_code_blocks(markdown_content: str) -> List[ExtractedCode]:
         
         # format: [language] [key=value] [key=value] ...
         parts = infostring.split()
+        language = "text" # default
+        
         for part in parts:
             if "=" in part:
                 key, value = part.split("=", 1)
                 metadata[key] = value
             else:
-                if "language" not in metadata:
-                     metadata["language"] = part
+                # if it's not key=value it's the language
+                language = part.lower()
 
         blocks.append(ExtractedCode(
             code=code,
+            language=language,
             metadata=metadata,
             raw_block=match.group(0)
         ))
