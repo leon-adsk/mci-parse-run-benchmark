@@ -1,0 +1,14 @@
+[project]
+name = "mci_parse_run"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "docker>=7.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
